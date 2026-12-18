@@ -7,7 +7,7 @@ androidx-activity-compose = "1.11.0"
 androidx-compose-bom = "2025.09.00"
 androidx-lifecycle = "2.9.4"
 androidx-tv-material = "1.0.1"
-kotlinx-coroutines = "1.10.2"
+kotlinx-coroutines = "1.11.0"
 
 android-compileSdk = "36"
 android-targetSdk = "36"
