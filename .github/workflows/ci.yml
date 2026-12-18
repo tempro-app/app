@@ -39,7 +39,7 @@ jobs:
         run: ./gradlew :shared:desktopTest :composeApp:desktopTest :tvApp:testDebugUnitTest
 
       - name: Android debug builds
-        run: ./gradlew :composeApp:assembleDebug :tvApp:assembleDebug
+        run: ./gradlew :androidApp:assembleDebug :tvApp:assembleDebug
 
       - name: Web (Wasm) compilation
         run: ./gradlew :composeApp:compileKotlinWasmJs
