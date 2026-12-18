@@ -12,7 +12,11 @@ kotlin {
     // Android target from com.android.kotlin.multiplatform.library (AGP 9).
     android {
         namespace = "io.github.temproapp.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         // Runs commonTest on the JVM host for Android (testAndroidHostTest).
         withHostTest {}
