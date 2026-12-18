@@ -1,8 +1,8 @@
 [versions]
 # Gradle itself is pinned in gradle/wrapper/gradle-wrapper.properties.
-agp = "8.13.0"
+agp = "9.5.3"
 kotlin = "2.5.0"
-compose-multiplatform = "1.9.0"
+compose-multiplatform = "1.9.3"
 androidx-activity-compose = "1.11.0"
 androidx-compose-bom = "2025.09.00"
 androidx-lifecycle = "2.9.4"
@@ -21,6 +21,7 @@ android-jvmTarget = "17"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity-compose" }
@@ -32,8 +33,7 @@ androidx-tv-material = { module = "androidx.tv:tv-material", version.ref = "andr
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

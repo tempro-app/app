@@ -11,7 +11,8 @@ Kotlin Multiplatform and Compose Multiplatform.
 | Module | Targets | Contents |
 |---|---|---|
 | `shared` | Android, desktop (JVM), web (Wasm) | Platform-independent logic, unit tested in `commonTest`. Today: `SemanticVersion`. Planned: models, API client, use cases. |
-| `composeApp` | Android (Play Store), desktop (Windows, Linux), web (Wasm demo) | Compose Multiplatform UI for customers, barbers and owners. |
+| `composeApp` | Android (library), desktop (Windows, Linux), web (Wasm demo) | Compose Multiplatform UI for customers, barbers and owners. |
+| `androidApp` | Android (Play Store) | Android application shell (`MainActivity`, manifest, `applicationId`) around `composeApp`. |
 | `tvApp` | Android TV | In-salon TV screen paired with a code; shows current and next appointments. |
 
 ## Versions
@@ -41,7 +42,7 @@ Requirements: JDK 21 and the Android SDK (`ANDROID_HOME` or `local.properties`).
 
 ```sh
 ./gradlew :shared:desktopTest :composeApp:desktopTest :tvApp:testDebugUnitTest
-./gradlew :composeApp:assembleDebug :tvApp:assembleDebug
+./gradlew :androidApp:assembleDebug :tvApp:assembleDebug
 ./gradlew :composeApp:run                              # desktop app
 ./gradlew :composeApp:wasmJsBrowserDevelopmentRun      # web demo
 ```

@@ -1,18 +1,11 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
+    // AGP 9 compiles Kotlin itself (built-in Kotlin): no kotlin-android plugin.
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
 }
 
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
-    compilerOptions {
-        // Must match compileOptions below, otherwise Gradle fails with
-        // "Inconsistent JVM-target compatibility".
-        jvmTarget.set(JvmTarget.fromTarget(libs.versions.android.jvmTarget.get()))
-    }
 }
 
 android {
@@ -36,6 +29,7 @@ android {
         compose = true
     }
     compileOptions {
+        // Built-in Kotlin derives its JVM target from targetCompatibility.
         sourceCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
         targetCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
     }
@@ -48,5 +42,7 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.tv.material)
-    testImplementation(libs.kotlin.test)
+    // Built-in Kotlin does not infer the kotlin-test JUnit variant the way the
+    // kotlin-android plugin did, so request it explicitly.
+    testImplementation(libs.kotlin.test.junit)
 }
