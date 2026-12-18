@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -5,7 +7,12 @@ plugins {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
+    compilerOptions {
+        // Must match compileOptions below, otherwise Gradle fails with
+        // "Inconsistent JVM-target compatibility".
+        jvmTarget.set(JvmTarget.fromTarget(libs.versions.android.jvmTarget.get()))
+    }
 }
 
 android {
@@ -29,8 +36,8 @@ android {
         compose = true
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
+        targetCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
     }
 }
 

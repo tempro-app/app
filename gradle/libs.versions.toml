@@ -1,5 +1,5 @@
 [versions]
-# Verified to exist on Maven Central / Google Maven. Local build NOT verified yet.
+# Gradle itself is pinned in gradle/wrapper/gradle-wrapper.properties.
 agp = "8.13.0"
 kotlin = "2.2.20"
 compose-multiplatform = "1.9.0"
@@ -13,6 +13,11 @@ android-compileSdk = "36"
 android-targetSdk = "36"
 android-minSdk = "26"
 android-tv-minSdk = "28"
+
+# JDK used to run every compilation (Gradle toolchain) and the bytecode level
+# for Android code. Java and Kotlin must use the same Android JVM target.
+jvm-toolchain = "21"
+android-jvmTarget = "17"
 
 [libraries]
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }

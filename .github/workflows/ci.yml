@@ -13,9 +13,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  GRADLE_VERSION: "8.14.3"
-
 jobs:
   build:
     name: tests and debug builds
@@ -28,17 +25,15 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@v6
-        with:
-          gradle-version: ${{ env.GRADLE_VERSION }}
-
-      # The wrapper jar is not committed yet: generate it with the pinned
-      # Gradle version so ./gradlew works. Commit it once verified locally.
-      - name: Generate Gradle wrapper
-        run: gradle wrapper --gradle-version "$GRADLE_VERSION" --distribution-type bin
-
+      # Checks the committed gradle/wrapper/gradle-wrapper.jar against the
+      # official checksums before anything runs it.
       - name: Validate wrapper
         uses: gradle/actions/wrapper-validation@v6
+
+      # Uses the committed wrapper (./gradlew), so CI runs exactly what
+      # contributors run. The Gradle version comes from
+      # gradle/wrapper/gradle-wrapper.properties.
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Shared and desktop tests
         run: ./gradlew :shared:desktopTest :composeApp:desktopTest :tvApp:testDebugUnitTest

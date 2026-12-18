@@ -4,38 +4,36 @@ Client apps of [tempro](https://github.com/tempro-app), an open-source
 (AGPL-3.0) booking platform for hair salons and barbershops, built with
 Kotlin Multiplatform and Compose Multiplatform.
 
-> **Status: early development.**
->
-> **The build has not been verified locally yet.** The build files were written
-> without Gradle or the Android SDK available; CI is the first place where they
-> run. Expect small fixes on the first CI run.
+> **Status: early development.** Only a scaffold exists so far.
 
 ## Modules
 
 | Module | Targets | Contents |
 |---|---|---|
-| `shared` | Android, desktop (JVM), web (Wasm) | Models, API client, use cases. Logic is unit tested in `commonTest`. |
+| `shared` | Android, desktop (JVM), web (Wasm) | Platform-independent logic, unit tested in `commonTest`. Today: `SemanticVersion`. Planned: models, API client, use cases. |
 | `composeApp` | Android (Play Store), desktop (Windows, Linux), web (Wasm demo) | Compose Multiplatform UI for customers, barbers and owners. |
 | `tvApp` | Android TV | In-salon TV screen paired with a code; shows current and next appointments. |
 
 ## Versions
 
-Pinned in [`gradle/libs.versions.toml`](gradle/libs.versions.toml): Gradle 8.14.3,
-Kotlin 2.2.20, Compose Multiplatform 1.9.0, Android Gradle Plugin 8.13.0,
-JDK 21 toolchain. Newer major versions exist (Kotlin 2.5, AGP 9, Gradle 9);
-upgrading to AGP 9 requires moving the Android application into its own
-module, which is planned as a separate change.
+- **Gradle** is pinned in
+  [`gradle/wrapper/gradle-wrapper.properties`](gradle/wrapper/gradle-wrapper.properties),
+  together with the SHA-256 of the distribution.
+- **Libraries, plugins, SDK levels and JVM targets** (Kotlin, Compose
+  Multiplatform, Android Gradle Plugin, JDK toolchain) are pinned in
+  [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
 
 ## Gradle wrapper
 
-`gradlew`, `gradlew.bat` and `gradle/wrapper/gradle-wrapper.properties` are
-included, but `gradle/wrapper/gradle-wrapper.jar` is not yet. CI generates it
-with `gradle/actions/setup-gradle`. To create it locally (requires a Gradle
-installation) and then commit it:
+The official wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/`) is
+committed; always build with `./gradlew`. CI validates
+`gradle-wrapper.jar` against the official Gradle checksums. To upgrade Gradle:
 
 ```sh
-gradle wrapper --gradle-version 8.14.3 --distribution-type bin
+./gradlew wrapper --gradle-version <version> --gradle-distribution-sha256-sum <sha256>
 ```
+
+Take the checksum from <https://gradle.org/release-checksums/>.
 
 ## Running tests
 
