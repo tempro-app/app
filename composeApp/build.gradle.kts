@@ -16,7 +16,11 @@ kotlin {
     // The installable Android app lives in :androidApp.
     android {
         namespace = "io.github.temproapp.composeapp"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
         // Runs commonTest on the JVM host for Android (testAndroidHostTest).
         withHostTest {}
