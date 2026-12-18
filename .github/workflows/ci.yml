@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GRADLE_VERSION: "8.14.3"
+
+jobs:
+  build:
+    name: tests and debug builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      # The wrapper jar is not committed yet: generate it with the pinned
+      # Gradle version so ./gradlew works. Commit it once verified locally.
+      - name: Generate Gradle wrapper
+        run: gradle wrapper --gradle-version "$GRADLE_VERSION" --distribution-type bin
+
+      - name: Validate wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Shared and desktop tests
+        run: ./gradlew :shared:desktopTest :composeApp:desktopTest :tvApp:testDebugUnitTest
+
+      - name: Android debug builds
+        run: ./gradlew :composeApp:assembleDebug :tvApp:assembleDebug
+
+      - name: Web (Wasm) compilation
+        run: ./gradlew :composeApp:compileKotlinWasmJs
