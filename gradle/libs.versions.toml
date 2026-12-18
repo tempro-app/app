@@ -1,7 +1,7 @@
 [versions]
 # Gradle itself is pinned in gradle/wrapper/gradle-wrapper.properties.
 agp = "8.13.0"
-kotlin = "2.2.20"
+kotlin = "2.5.0"
 compose-multiplatform = "1.9.0"
 androidx-activity-compose = "1.11.0"
 androidx-compose-bom = "2025.09.00"
