@@ -3,13 +3,19 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.android.kotlin.multiplatform.library)
 }
 
 kotlin {
     jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 
-    androidTarget {
+    // Android target from com.android.kotlin.multiplatform.library (AGP 9).
+    android {
+        namespace = "io.github.temproapp.shared"
+        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        // Runs commonTest on the JVM host for Android (testAndroidHostTest).
+        withHostTest {}
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(libs.versions.android.jvmTarget.get()))
         }
@@ -29,17 +35,5 @@ kotlin {
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
-    }
-}
-
-android {
-    namespace = "io.github.temproapp.shared"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-    defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
-        targetCompatibility = JavaVersion.toVersion(libs.versions.android.jvmTarget.get())
     }
 }
