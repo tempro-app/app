@@ -43,3 +43,6 @@ jobs:
 
       - name: Web (Wasm) compilation
         run: ./gradlew :composeApp:compileKotlinWasmJs
+
+  file-length:
+    uses: tempro-app/.github/.github/workflows/file-length.yml@main
